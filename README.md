@@ -30,6 +30,8 @@ Every push to `main` builds the app and deploys it to GitHub Pages at <https://n
 3. Enter the targets in **Old** and **New**.
 4. Click **Compare**.
 Use **Inline view** to switch between a combined diff and side-by-side editors. Both editor inputs are editable, and differences update as you type. Edits affect only the comparison, not the files on disk.
+
+Turn on **Whole lines only** to compare lists: each line is either in both texts or missing from one, with no in-line changes. Both lists should be in the same order; sort them first if not.
 ### Files
 
 Enter a filename with or without `.php`, or a project-relative path:

@@ -8,6 +8,7 @@ import {
   type ScannedFile,
 } from './lib/projectScan'
 import { findFunctionInFiles } from './lib/phpExtract'
+import { enableWholeLineDiff } from './lib/lineDiff'
 import { hsla } from './lib/color'
 import './App.css'
 
@@ -47,6 +48,7 @@ function App() {
   const modifiedRef = useRef(DEFAULT_MODIFIED)
   const diffEditorRef = useRef<MonacoDiffEditor | null>(null)
   const [inline, setInline] = useState(false)
+  const [wholeLines, setWholeLines] = useState(false)
   const [wrapLines, setWrapLines] = useState(false)
   const [highlightUnicode, setHighlightUnicode] = useState(true)
 
@@ -167,6 +169,14 @@ function App() {
           <label className="toggle">
             <input
               type="checkbox"
+              checked={wholeLines}
+              onChange={(e) => setWholeLines(e.target.checked)}
+            />
+            Whole lines only
+          </label>
+          <label className="toggle">
+            <input
+              type="checkbox"
               checked={wrapLines}
               onChange={(e) => setWrapLines(e.target.checked)}
             />
@@ -272,12 +282,13 @@ function App() {
               invisibleCharacters: highlightUnicode,
               nonBasicASCII: false,
             },
-            diffAlgorithm: 'advanced',
+            diffAlgorithm: wholeLines ? 'legacy' : 'advanced', // see enableWholeLineDiff
             originalEditable: true,
             automaticLayout: true,
           }}
-          onMount={(editor) => {
+          onMount={(editor, monaco) => {
             diffEditorRef.current = editor
+            enableWholeLineDiff(editor, monaco)
             const originalEditor = editor.getOriginalEditor()
             const modifiedEditor = editor.getModifiedEditor()
 
