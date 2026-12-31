@@ -9,6 +9,7 @@ import {
 } from './lib/projectScan'
 import { findFunctionInFiles } from './lib/phpExtract'
 import { enableWholeLineDiff } from './lib/lineDiff'
+import { ListSummary } from './components/ListSummary'
 import { hsla } from './lib/color'
 import './App.css'
 
@@ -47,6 +48,7 @@ function App() {
   const originalRef = useRef(DEFAULT_ORIGINAL)
   const modifiedRef = useRef(DEFAULT_MODIFIED)
   const diffEditorRef = useRef<MonacoDiffEditor | null>(null)
+  const [diffEditor, setDiffEditor] = useState<MonacoDiffEditor | null>(null)
   const [inline, setInline] = useState(false)
   const [wholeLines, setWholeLines] = useState(false)
   const [wrapLines, setWrapLines] = useState(false)
@@ -288,6 +290,7 @@ function App() {
           }}
           onMount={(editor, monaco) => {
             diffEditorRef.current = editor
+            setDiffEditor(editor)
             enableWholeLineDiff(editor, monaco)
             const originalEditor = editor.getOriginalEditor()
             const modifiedEditor = editor.getModifiedEditor()
@@ -301,6 +304,8 @@ function App() {
           }}
         />
       </main>
+
+      {wholeLines && <ListSummary editor={diffEditor} />}
     </div>
   )
 }
